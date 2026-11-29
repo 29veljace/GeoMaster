@@ -1,3 +1,4 @@
+
 package controller;
 
 import model.Country;
@@ -5,179 +6,93 @@ import model.GameMode;
 import model.GameModel;
 import util.*;
 import view.FlagGameView;
-import java.util.Random;
+
+import javafx.scene.control.Button;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class FlagGameController {
     private final FlagGameView flagGameView;
     private final GameModel gameModel;
-    private int score = 0;
+
+    private int score;
 
     public FlagGameController(FlagGameView view, GameModel model) {
-        flagGameView = view;
-        gameModel = model;
+        this.flagGameView = view;
+        this.gameModel = model;
+
         buildQuestion();
     }
 
     public void buildQuestion() {
-        boolean b = true;
-        Country c = gameModel.getNextQuestionCountry();
-        Country wrong1 = gameModel.getCountry();
-        while (b) {
-            b = false;
-            if (wrong1.getId() == c.getId()) {
-                wrong1 = gameModel.getCountry();
-                b = true;
+        Country correctCountry = gameModel.getNextQuestionCountry();
+
+        List<Country> answers = new ArrayList<>();
+        answers.add(correctCountry);
+
+        while (answers.size() < 4) {
+            Country country = gameModel.getCountry();
+
+            if (!answers.contains(country)) {
+                answers.add(country);
             }
         }
-        Country wrong2 = gameModel.getCountry();
-        b = true;
-        while (b) {
-            b = false;
-            if (wrong2.getId() == c.getId() || wrong1.getId() == wrong2.getId()) {
-                wrong2 = gameModel.getCountry();
-                b = true;
-            }
+
+        Collections.shuffle(answers);
+
+        flagGameView.getImageView().setImage(correctCountry.getFlag());
+
+        Button[] buttons = {
+                flagGameView.getButton1(),
+                flagGameView.getButton2(),
+                flagGameView.getButton3(),
+                flagGameView.getButton4()
+        };
+
+        for (Button button : buttons) {
+            button.setOnAction(_ -> {});
         }
-        Country wrong3 = gameModel.getCountry();
-        b = true;
-        while (b) {
-            b = false;
-            if (wrong3.getId() == c.getId() || wrong3.getId() == wrong2.getId() || wrong3.getId() == wrong1.getId()) {
-                wrong3 = gameModel.getCountry();
-                b = true;
-            }
-        }
-        flagGameView.getImageView().setImage(c.getFlag());
-        Random random = new Random();
-        int i = random.nextInt(4);
-        if (util.LanguageManager.getLanguage().equals("en")){
-            switch (i) {
-                case 0:
-                    flagGameView.getButton1().setText(c.getName_EN());
-                    flagGameView.getButton1().setOnAction(_ -> correctAnswer());
 
-                    flagGameView.getButton2().setText(wrong1.getName_EN());
-                    flagGameView.getButton2().setOnAction(_ -> wrongAnswer());
+        for (int i = 0; i < buttons.length; i++) {
+            Country country = answers.get(i);
 
-                    flagGameView.getButton3().setText(wrong2.getName_EN());
-                    flagGameView.getButton3().setOnAction(_ -> wrongAnswer());
+            String name = LanguageManager.getLanguage().equals("en")
+                    ? country.getName_EN()
+                    : country.getName_DE();
 
-                    flagGameView.getButton4().setText(wrong3.getName_EN());
-                    flagGameView.getButton4().setOnAction(_ -> wrongAnswer());
-                    break;
-                case 1:
-                    flagGameView.getButton1().setText(wrong1.getName_EN());
-                    flagGameView.getButton1().setOnAction(_ -> wrongAnswer());
+            buttons[i].setText(name);
 
-                    flagGameView.getButton2().setText(c.getName_EN());
-                    flagGameView.getButton2().setOnAction(_ -> correctAnswer());
-
-                    flagGameView.getButton3().setText(wrong2.getName_EN());
-                    flagGameView.getButton3().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton4().setText(wrong3.getName_EN());
-                    flagGameView.getButton4().setOnAction(_ -> wrongAnswer());
-                    break;
-                case 2:
-                    flagGameView.getButton1().setText(wrong1.getName_EN());
-                    flagGameView.getButton1().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton2().setText(wrong2.getName_EN());
-                    flagGameView.getButton2().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton3().setText(c.getName_EN());
-                    flagGameView.getButton3().setOnAction(_ -> correctAnswer());
-
-                    flagGameView.getButton4().setText(wrong3.getName_EN());
-                    flagGameView.getButton4().setOnAction(_ -> wrongAnswer());
-                    break;
-                case 3:
-                    flagGameView.getButton1().setText(wrong1.getName_EN());
-                    flagGameView.getButton1().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton2().setText(wrong2.getName_EN());
-                    flagGameView.getButton2().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton3().setText(wrong3.getName_EN());
-                    flagGameView.getButton3().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton4().setText(c.getName_EN());
-                    flagGameView.getButton4().setOnAction(_ -> correctAnswer());
-                    break;
-            }
-        }
-        else {
-            switch (i) {
-                case 0:
-                    flagGameView.getButton1().setText(c.getName_DE());
-                    flagGameView.getButton1().setOnAction(_ -> correctAnswer());
-
-                    flagGameView.getButton2().setText(wrong1.getName_DE());
-                    flagGameView.getButton2().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton3().setText(wrong2.getName_DE());
-                    flagGameView.getButton3().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton4().setText(wrong3.getName_DE());
-                    flagGameView.getButton4().setOnAction(_ -> wrongAnswer());
-                    break;
-                case 1:
-                    flagGameView.getButton1().setText(wrong1.getName_DE());
-                    flagGameView.getButton1().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton2().setText(c.getName_DE());
-                    flagGameView.getButton2().setOnAction(_ -> correctAnswer());
-
-                    flagGameView.getButton3().setText(wrong2.getName_DE());
-                    flagGameView.getButton3().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton4().setText(wrong3.getName_DE());
-                    flagGameView.getButton4().setOnAction(_ -> wrongAnswer());
-                    break;
-                case 2:
-                    flagGameView.getButton1().setText(wrong1.getName_DE());
-                    flagGameView.getButton1().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton2().setText(wrong2.getName_DE());
-                    flagGameView.getButton2().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton3().setText(c.getName_DE());
-                    flagGameView.getButton3().setOnAction(_ -> correctAnswer());
-
-                    flagGameView.getButton4().setText(wrong3.getName_DE());
-                    flagGameView.getButton4().setOnAction(_ -> wrongAnswer());
-                    break;
-                case 3:
-                    flagGameView.getButton1().setText(wrong1.getName_DE());
-                    flagGameView.getButton1().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton2().setText(wrong2.getName_DE());
-                    flagGameView.getButton2().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton3().setText(wrong3.getName_DE());
-                    flagGameView.getButton3().setOnAction(_ -> wrongAnswer());
-
-                    flagGameView.getButton4().setText(c.getName_DE());
-                    flagGameView.getButton4().setOnAction(_ -> correctAnswer());
-                    break;
+            if (country.getId() == correctCountry.getId()) {
+                buttons[i].setOnAction(_ -> correctAnswer());
+            } else {
+                buttons[i].setOnAction(_ -> wrongAnswer());
             }
         }
     }
 
+    private String getCountryName(Country country) {
+        return LanguageManager.getLanguage().equals("en")
+                ? country.getName_EN()
+                : country.getName_DE();
+    }
+
     public void correctAnswer() {
         score++;
-        flagGameView.getScoreNumber().setText(Integer.toString(score));
+        flagGameView.getScoreNumber().setText(String.valueOf(score));
+
         buildQuestion();
     }
 
     public void wrongAnswer() {
         GameSession.setCurrentGame(GameMode.FLAG_GAME, score);
+
         saveHighScore();
+
         SceneManager.switchView(GameMode.GAME_OVER);
     }
 
-    public void saveHighScore() {
+    private void saveHighScore() {
         ScoreManager.saveFlagHighScore(score);
-        score = 0;
     }
 }
