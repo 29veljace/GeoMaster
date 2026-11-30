@@ -16,6 +16,7 @@ public class SceneManager {
         stage = primaryStage;
         root = new StackPane();
         scene = new Scene(root);
+        ThemeManager.registerScene(scene);
         stage.setScene(scene);
     }
 
@@ -65,6 +66,9 @@ public class SceneManager {
                 StatsBoardView view = new StatsBoardView();
                 new StatBoardController(view);
                 root.getChildren().setAll(view.getRoot());
+            }
+            case SETTINGS -> {
+                root.getChildren().setAll(new ThemeSelectionView(() -> switchView(GameMode.MAIN_MENU)));
             }
         }
     }
