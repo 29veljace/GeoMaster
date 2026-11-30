@@ -1,7 +1,6 @@
 package util;
 
 import javafx.scene.Scene;
-import util.ErrorDialog;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,6 +9,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 public class ThemeManager {
@@ -42,6 +42,7 @@ public class ThemeManager {
                     .map(path -> path.getFileName().toString())
                     .filter(fileName -> fileName.toLowerCase().endsWith(THEME_EXTENSION))
                     .map(fileName -> fileName.substring(0, fileName.length() - THEME_EXTENSION.length()))
+                    .map(ThemeManager::formatThemeName)
                     .filter(themeName -> !themeName.equalsIgnoreCase(DEFAULT_THEME_NAME))
                     .forEach(themeNames::add);
         } catch (IOException exception) {
@@ -75,23 +76,26 @@ public class ThemeManager {
             return false;
         }
 
-        if (DEFAULT_THEME_NAME.equals(themeName)) {
+        String formattedName = formatThemeName(themeName);
+
+        if (DEFAULT_THEME_NAME.equals(formattedName)) {
             removeCurrentThemeFromScenes();
             currentThemeName = DEFAULT_THEME_NAME;
             currentThemeUrl = null;
             return true;
         }
 
-        if (!getAvailableThemes().contains(themeName)) {
-            ErrorDialog.show("Could not apply theme: " + themeName,
+        Optional<Path> themeFile = findThemeFile(formattedName);
+        if (themeFile.isEmpty()) {
+            ErrorDialog.show("Could not apply theme: " + formattedName,
                     new IOException("Theme file not found in " + THEMES_DIRECTORY));
             return false;
         }
 
-        String newThemeUrl = THEMES_DIRECTORY.resolve(themeName + THEME_EXTENSION).toUri().toString();
+        String newThemeUrl = themeFile.get().toUri().toString();
 
         removeCurrentThemeFromScenes();
-        currentThemeName = themeName;
+        currentThemeName = formattedName;
         currentThemeUrl = newThemeUrl;
 
         for (Scene scene : registeredScenes) {
@@ -100,6 +104,34 @@ public class ThemeManager {
             }
         }
         return true;
+    }
+
+    private static String formatThemeName(String rawName) {
+        if (rawName == null || rawName.isEmpty()) {
+            return rawName;
+        }
+        return Character.toUpperCase(rawName.charAt(0)) + rawName.substring(1);
+    }
+
+    private static Optional<Path> findThemeFile(String formattedThemeName) {
+        if (!ensureThemesDirectory()) {
+            return Optional.empty();
+        }
+        try (Stream<Path> files = Files.list(THEMES_DIRECTORY)) {
+            return files.filter(Files::isRegularFile)
+                    .filter(path -> {
+                        String fileName = path.getFileName().toString();
+                        if (!fileName.toLowerCase().endsWith(THEME_EXTENSION)) {
+                            return false;
+                        }
+                        String baseName = fileName.substring(0, fileName.length() - THEME_EXTENSION.length());
+                        return formatThemeName(baseName).equals(formattedThemeName);
+                    })
+                    .findFirst();
+        } catch (IOException exception) {
+            ErrorDialog.show("Could not read themes directory", exception);
+            return Optional.empty();
+        }
     }
 
     private static boolean ensureThemesDirectory() {
