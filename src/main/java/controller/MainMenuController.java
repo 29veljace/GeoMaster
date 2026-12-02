@@ -34,6 +34,7 @@ public class MainMenuController {
                 mainMenuView.getLanguageMenu().show(mainMenuView.getLanguageIcon(), Side.BOTTOM, 0, 0));
         mainMenuView.getEnglishItem().setOnAction(_ -> changeLanguage("en"));
         mainMenuView.getGermanItem().setOnAction(_ -> changeLanguage("de"));
+        mainMenuView.getSettingsIcon().setOnMouseClicked(_ -> SceneManager.switchView(GameMode.SETTINGS));
     }
 
     private void changeLanguage(String langCode) {

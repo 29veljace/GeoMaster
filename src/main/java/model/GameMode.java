@@ -9,5 +9,6 @@ public enum GameMode {
     FACTS_GAME,
     GAME_OVER,
     FACTS_GAME_STREAK,
-    STAT_BOARD
+    STAT_BOARD,
+    SETTINGS
 }
