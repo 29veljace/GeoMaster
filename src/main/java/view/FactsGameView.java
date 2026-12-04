@@ -105,26 +105,27 @@ public class FactsGameView {
     }
 
     public void mark(Button btn) {
-        btn.setStyle("-fx-background-color: lightgreen;");
+        btn.getStyleClass().remove("facts-selected");
+        btn.getStyleClass().add("facts-marked");
     }
 
     public void resetButtons() {
-        btn1.setStyle("");
-        btn2.setStyle("");
-        btn3.setStyle("");
-        btn4.setStyle("");
-        btn5.setStyle("");
-        btn6.setStyle("");
-        btn7.setStyle("");
-        btn8.setStyle("");
-        btn9.setStyle("");
-        btn10.setStyle("");
-        btn11.setStyle("");
-        btn12.setStyle("");
-        btn13.setStyle("");
-        btn14.setStyle("");
-        btn15.setStyle("");
-        btn16.setStyle("");
+        unmark(btn1);
+        unmark(btn2);
+        unmark(btn3);
+        unmark(btn4);
+        unmark(btn5);
+        unmark(btn6);
+        unmark(btn7);
+        unmark(btn8);
+        unmark(btn9);
+        unmark(btn10);
+        unmark(btn11);
+        unmark(btn12);
+        unmark(btn13);
+        unmark(btn14);
+        unmark(btn15);
+        unmark(btn16);
     }
 
     public Button getBtn1() {
@@ -208,11 +209,12 @@ public class FactsGameView {
     }
 
     public void markSelected(Button btn) {
-        btn.setStyle("-fx-background-color: lightskyblue;");
+        btn.getStyleClass().remove("facts-marked");
+        btn.getStyleClass().add("facts-selected");
     }
 
     public void unmark(Button btn) {
-        btn.setStyle("");
+        btn.getStyleClass().removeAll("facts-marked", "facts-selected");
     }
 
     public Button getSubmitBtn() {

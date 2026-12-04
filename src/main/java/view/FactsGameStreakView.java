@@ -47,7 +47,7 @@ public class FactsGameStreakView {
         vBox.setAlignment(Pos.CENTER);
         hBox = new HBox(vBox);
         hBox.setAlignment(Pos.CENTER);
-        hBox.setStyle("-fx-background-color: linear-gradient(to bottom, #5b9bd5, #3878b8);");
+        hBox.getStyleClass().add("facts-game-streak-pane");
     }
 
     public HBox gethBox() {

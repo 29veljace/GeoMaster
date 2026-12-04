@@ -94,26 +94,24 @@ public class GameOverView {
 
     public void setMode(GameMode mode) {
         switch (mode) {
-            case FLAG_GAME -> applyTheme(
-                    "linear-gradient(to bottom right, #3b0a0a, #8b2a2a)",
+            case FLAG_GAME -> applyTheme("game-over-flag",
                     loadRandomImages("/flags", 30), 0.10, 0.22);
-            case CAPITAL_GAME -> applyTheme(
-                    "linear-gradient(to bottom, #39bdb7, #249d98)",
+            case CAPITAL_GAME -> applyTheme("game-over-capital",
                     loadSingleImage("/img/city.png"), 0.05, 0.15);
-            case OUTLINE_GAME -> applyTheme(
-                    "linear-gradient(to bottom right, #e8943a, #c97120)",
+            case OUTLINE_GAME -> applyTheme("game-over-outline",
                     loadRandomImages("/outlines", 30), 0.10, 0.22);
-            case HIGHER_LOWER -> applyTheme(
-                    "linear-gradient(to bottom, #7c5cbf, #5e3fa3)",
+            case HIGHER_LOWER -> applyTheme("game-over-higher-lower",
                     loadSingleImage("/img/stats.png"), 0.05, 0.15);
-            default -> applyTheme(
-                    "linear-gradient(to bottom, #0d9488, #042f2e)",
+            default -> applyTheme("game-over-default",
                     loadSingleImage("/img/globe-grn.png"), 0.05, 0.15);
         }
     }
 
-    private void applyTheme(String gradient, List<Image> images, double minOpacity, double maxOpacity) {
-        borderPane.setStyle("-fx-background-color: " + gradient + ";");
+    private void applyTheme(String themeClass, List<Image> images, double minOpacity, double maxOpacity) {
+        borderPane.getStyleClass().removeAll(
+                "game-over-flag", "game-over-capital", "game-over-outline",
+                "game-over-higher-lower", "game-over-default");
+        borderPane.getStyleClass().add(themeClass);
         this.textureImages = images;
         this.minOpacity = minOpacity;
         this.maxOpacity = maxOpacity;

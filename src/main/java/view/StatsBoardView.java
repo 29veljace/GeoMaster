@@ -47,7 +47,7 @@ public class StatsBoardView {
 
         root = new HBox(content);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #269463");
+        root.getStyleClass().add("stats-board");
 
         Image globe = new Image(getClass().getResourceAsStream("/img/globe-wht.png"));
 

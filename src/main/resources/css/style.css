@@ -15,24 +15,32 @@
     -fx-background-size: cover;
 }
 
-#flagGamePane {
+#flagGamePane, .game-over-flag {
     -fx-background-color: linear-gradient(to bottom right, #3b0a0a, #8b2a2a);
 }
 
-#outlineGamePane {
+#outlineGamePane, .game-over-outline {
     -fx-background-color: linear-gradient(to bottom right, #e8943a, #c97120);
 }
 
-#HLPane {
+#HLPane, .game-over-higher-lower {
     -fx-background-color: linear-gradient(to bottom, #7c5cbf, #5e3fa3);
 }
 
-#factsGamePane {
+#factsGamePane, .facts-game-streak-pane {
     -fx-background-color: linear-gradient(to bottom, #5b9bd5, #3878b8);
 }
 
-#capitalGameView {
+#capitalGameView, .game-over-capital {
     -fx-background-color: linear-gradient(to bottom, #39bdb7, #249d98);
+}
+
+.game-over-default {
+    -fx-background-color: linear-gradient(to bottom, #0d9488, #042f2e);
+}
+
+.stats-board {
+    -fx-background-color: #269463;
 }
 
 #score {
@@ -134,6 +142,14 @@
 #factsGamePane .button:hover,
 #capitalGameView .button:hover {
     -fx-background-color: linear-gradient(to bottom, #383838, #252525);
+}
+
+#factsGamePane .button.facts-marked {
+    -fx-background-color: lightgreen;
+}
+
+#factsGamePane .button.facts-selected {
+    -fx-background-color: lightskyblue;
 }
 
 #btnFlags {
