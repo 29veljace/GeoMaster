@@ -4,21 +4,55 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.Properties;
 
-public class LanguageManager {
+public class SettingsManager {
 
     private static final Path CONFIG_DIR = Paths.get(System.getProperty("user.home"), ".geomaster");
 
     private static final Path SETTINGS_FILE = CONFIG_DIR.resolve("settings.properties");
 
+    private static final Path THEMES_DIR = CONFIG_DIR.resolve("themes");
+
+    private static final String LANGUAGE_KEY = "language";
+
+    private static final String THEME_KEY = "selectedTheme";
+
+    private static final String DEFAULT_LANGUAGE = "en";
+
+    private static final String DEFAULT_THEME = "default";
+
     public static String getLanguage() {
         Properties props = load();
-        return props.getProperty("language", "en");
+        return props.getProperty(LANGUAGE_KEY, DEFAULT_LANGUAGE);
     }
 
     public static void setLanguage(String langCode) {
         Properties props = load();
-        props.setProperty("language", langCode);
+        props.setProperty(LANGUAGE_KEY, langCode);
         save(props);
+    }
+
+    public static String getSelectedTheme() {
+        Properties props = load();
+        return props.getProperty(THEME_KEY, DEFAULT_THEME);
+    }
+
+    public static void setSelectedTheme(String themeName) {
+        Properties props = load();
+        props.setProperty(THEME_KEY, themeName);
+        save(props);
+    }
+
+    public static Path getThemesDir() {
+        return THEMES_DIR;
+    }
+
+    public static Path getSelectedThemePath() {
+        String themeName = getSelectedTheme();
+        if (DEFAULT_THEME.equals(themeName)) {
+            return null;
+        }
+        Path themePath = THEMES_DIR.resolve(themeName + ".css");
+        return Files.exists(themePath) ? themePath : null;
     }
 
     private static void ensureSettingsFileExists() {
@@ -30,7 +64,7 @@ public class LanguageManager {
             Files.createDirectories(CONFIG_DIR);
 
             try (InputStream in =
-                         LanguageManager.class.getResourceAsStream(
+                         SettingsManager.class.getResourceAsStream(
                                  "/settings.properties")) {
 
                 if (in == null) {
@@ -42,7 +76,7 @@ public class LanguageManager {
             }
 
         } catch (IOException e) {
-            ErrorDialog.show("IOException in LanguageManager.ensureSettingsFileExists()", e);
+            ErrorDialog.show("IOException in SettingsManager.ensureSettingsFileExists()", e);
             throw new RuntimeException(
                     "Error creating settings", e
             );

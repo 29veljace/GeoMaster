@@ -1,10 +1,7 @@
 package controller;
 
-import util.LanguageManager;
+import util.*;
 import view.GameOverView;
-import util.ScoreManager;
-import util.SceneManager;
-import util.GameSession;
 import model.GameMode;
 
 public class GameOverController {
@@ -19,7 +16,7 @@ public class GameOverController {
 
         gameOverView.getScoreText().setText("Score: " + currentScore);
         gameOverView.getHighScoreText().setText("High Score: " + highScore);
-        if (LanguageManager.getLanguage().equals("en")) {
+        if (SettingsManager.getLanguage().equals("en")) {
             gameOverView.getAvgScoreText().setText(String.format("Average Score: %.1f", averageScore));
         }
         else{

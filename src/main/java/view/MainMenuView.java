@@ -6,11 +6,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
 import javafx.scene.text.*;
 import util.IconTinter;
-import util.LanguageManager;
-import javafx.application.Platform;
+import util.SettingsManager;
 import javafx.collections.ListChangeListener;
 import javafx.scene.Scene;
 
@@ -77,7 +75,7 @@ public class MainMenuView {
         germanItem.setToggleGroup(languageGroup);
         languageMenu = new ContextMenu(englishItem, germanItem);
         languageMenu.setOnShowing(_ -> {
-            boolean en = util.LanguageManager.getLanguage().equals("en");
+            boolean en = SettingsManager.getLanguage().equals("en");
             englishItem.setSelected(en);
             germanItem.setSelected(!en);
         });
@@ -210,7 +208,7 @@ public class MainMenuView {
     }
 
     private static boolean isEnglish() {
-        return LanguageManager.getLanguage().equals("en");
+        return SettingsManager.getLanguage().equals("en");
     }
 
     public void refreshIconTint() {

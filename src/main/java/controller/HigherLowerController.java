@@ -5,7 +5,7 @@ import model.GameMode;
 import model.GameModel;
 import model.HigherLowerCategory;
 import util.GameSession;
-import util.LanguageManager;
+import util.SettingsManager;
 import util.ScoreManager;
 import util.SceneManager;
 import view.HigherLowerView;
@@ -73,7 +73,7 @@ public class HigherLowerController {
     }
 
     private String getCountryName(Country country) {
-        return LanguageManager.getLanguage().equals("en")
+        return SettingsManager.getLanguage().equals("en")
                 ? country.getName_EN()
                 : country.getName_DE();
     }

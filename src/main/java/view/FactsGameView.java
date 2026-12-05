@@ -4,6 +4,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
+import util.SettingsManager;
 
 public class FactsGameView {
     private final Button btn1;
@@ -45,14 +46,14 @@ public class FactsGameView {
         btn14 = new Button();
         btn15 = new Button();
         btn16 = new Button();
-        if (util.LanguageManager.getLanguage().equals("en")){
+        if (SettingsManager.getLanguage().equals("en")){
             status = new Label("Select the related facts");
         }
         else{
             status = new Label("Wähle die zusammengehörigen Fakten aus");
         }
         status.setId("factsGameStatus");
-        submitBtn = new Button(util.LanguageManager.getLanguage().equals("en") ? "Submit" : "Einreichen");
+        submitBtn = new Button(SettingsManager.getLanguage().equals("en") ? "Submit" : "Einreichen");
         submitBtn.setId("factsGameSubmit");
         submitBtn.setDisable(true);
         gridPane = new GridPane();

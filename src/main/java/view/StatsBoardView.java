@@ -7,7 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import util.ScoreManager;
-import util.LanguageManager;
+import util.SettingsManager;
 
 import java.util.Locale;
 
@@ -133,7 +133,7 @@ public class StatsBoardView {
     }
 
     public void refresh() {
-        boolean en = LanguageManager.getLanguage().equals("en");
+        boolean en = SettingsManager.getLanguage().equals("en");
         Locale locale = en ? Locale.US : Locale.GERMANY;
 
         titleLabel.setText(en ? "Statistics" : "Statistiken");

@@ -3,6 +3,7 @@ package model;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import util.SettingsManager;
 import view.FactsGameView;
 
 import java.text.NumberFormat;
@@ -115,7 +116,7 @@ public class FactsGameModel {
     }
 
     private Object getPropertyValue(Country country, int property) {
-        boolean en = util.LanguageManager.getLanguage().equals("en");
+        boolean en = SettingsManager.getLanguage().equals("en");
         return switch (property) {
             case 0 -> en ? country.getName_EN() : country.getName_DE();
             case 1 -> country.getCode();
@@ -157,7 +158,7 @@ public class FactsGameModel {
     }
 
     private String gdpFormat(double gdp) {
-        boolean en = util.LanguageManager.getLanguage().equals("en");
+        boolean en = SettingsManager.getLanguage().equals("en");
         NumberFormat localNf = NumberFormat.getInstance(en ? Locale.US : Locale.GERMAN);
         localNf.setMaximumFractionDigits(2);
 
@@ -233,6 +234,6 @@ public class FactsGameModel {
 
     private NumberFormat nf() {
         return NumberFormat.getInstance(
-                util.LanguageManager.getLanguage().equals("en") ? Locale.US : Locale.GERMAN);
+                SettingsManager.getLanguage().equals("en") ? Locale.US : Locale.GERMAN);
     }
 }

@@ -7,6 +7,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import util.ScoreManager;
+import util.SettingsManager;
 
 public class FactsGameStreakView {
     private final Label label;
@@ -18,7 +19,7 @@ public class FactsGameStreakView {
         int currentStreak = ScoreManager.getFactsCurrentStreak();
         int longestStreak = ScoreManager.getFactsLongestStreak();
 
-        if (util.LanguageManager.getLanguage().equals("en")) {
+        if (SettingsManager.getLanguage().equals("en")) {
             label = new Label("You won this mode "
                     + wins
                     + " times!" +

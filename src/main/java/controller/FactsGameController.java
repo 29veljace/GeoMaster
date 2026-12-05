@@ -7,6 +7,7 @@ import model.FactsGameModel;
 import model.GameMode;
 import util.ScoreManager;
 import util.SceneManager;
+import util.SettingsManager;
 
 public class FactsGameController {
     private final FactsGameModel model;
@@ -58,7 +59,7 @@ public class FactsGameController {
             model.reset();
             model.getView().getSubmitBtn().setDisable(true);
 
-            if (util.LanguageManager.getLanguage().equals("en")) {
+            if (SettingsManager.getLanguage().equals("en")) {
                 model.getView().getStatus().setText("Everything correct!");
             } else {
                 model.getView().getStatus().setText("Alles richtig!");
@@ -87,7 +88,7 @@ public class FactsGameController {
     }
 
     private String errorMessage(int mistakes, int livesLeft) {
-        if (util.LanguageManager.getLanguage().equals("en")) {
+        if (SettingsManager.getLanguage().equals("en")) {
             return mistakes + (mistakes == 1 ? " mistake" : " mistakes") + " – you have "
                     + livesLeft + (livesLeft == 1 ? " life" : " lives") + " left";
         }

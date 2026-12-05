@@ -57,7 +57,7 @@ public class FlagGameController {
         for (int i = 0; i < buttons.length; i++) {
             Country country = answers.get(i);
 
-            String name = LanguageManager.getLanguage().equals("en")
+            String name = SettingsManager.getLanguage().equals("en")
                     ? country.getName_EN()
                     : country.getName_DE();
 
@@ -72,7 +72,7 @@ public class FlagGameController {
     }
 
     private String getCountryName(Country country) {
-        return LanguageManager.getLanguage().equals("en")
+        return SettingsManager.getLanguage().equals("en")
                 ? country.getName_EN()
                 : country.getName_DE();
     }

@@ -1,6 +1,6 @@
 package model;
 
-import util.LanguageManager;
+import util.SettingsManager;
 
 public enum HigherLowerCategory {
 
@@ -53,7 +53,7 @@ public enum HigherLowerCategory {
     }
 
     public String getQuestion() {
-        return  LanguageManager.getLanguage().equals("en")
+        return  SettingsManager.getLanguage().equals("en")
                 ? questionEN
                 : questionDE;
     }

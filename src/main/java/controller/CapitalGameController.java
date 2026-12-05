@@ -46,7 +46,7 @@ public class CapitalGameController {
                 b = true;
             }
         }
-        if (LanguageManager.getLanguage().equals("en")){
+        if (SettingsManager.getLanguage().equals("en")){
             capitalGameView.getCapital().setText(c.getCapital_EN());
         }
         else{
@@ -55,7 +55,7 @@ public class CapitalGameController {
 
         Random random = new Random();
         int i = random.nextInt(4);
-        if (LanguageManager.getLanguage().equals("en")){
+        if (SettingsManager.getLanguage().equals("en")){
             switch (i) {
                 case 0:
                     capitalGameView.getButton1().setText(c.getName_EN());

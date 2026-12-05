@@ -82,6 +82,7 @@ public class ThemeManager {
             removeCurrentThemeFromScenes();
             currentThemeName = DEFAULT_THEME_NAME;
             currentThemeUrl = null;
+            SettingsManager.setSelectedTheme(DEFAULT_THEME_NAME);
             return true;
         }
 
@@ -103,6 +104,8 @@ public class ThemeManager {
                 scene.getStylesheets().add(newThemeUrl);
             }
         }
+
+        SettingsManager.setSelectedTheme(formattedName);
         return true;
     }
 
@@ -154,5 +157,18 @@ public class ThemeManager {
         for (Scene scene : registeredScenes) {
             scene.getStylesheets().remove(currentThemeUrl);
         }
+    }
+    public static void loadSavedTheme() {
+        String savedThemeName = formatThemeName(SettingsManager.getSelectedTheme());
+
+        boolean isMissingThemeFile = !DEFAULT_THEME_NAME.equals(savedThemeName)
+                && findThemeFile(savedThemeName).isEmpty();
+
+        if (isMissingThemeFile) {
+            SettingsManager.setSelectedTheme(DEFAULT_THEME_NAME);
+            return;
+        }
+
+        applyTheme(savedThemeName);
     }
 }

@@ -23,6 +23,7 @@ public class GeoTriviaApp extends Application {
         SceneManager.getScene().getStylesheets().add(
                 Objects.requireNonNull(getClass().getResource("/css/style.css")).toExternalForm()
         );
+        ThemeManager.loadSavedTheme();
         SceneManager.switchView(GameMode.MAIN_MENU);
         stage.setFullScreen(true);
         stage.setFullScreenExitHint("");

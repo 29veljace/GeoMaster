@@ -4,7 +4,7 @@ import javafx.scene.control.Button;
 import model.*;
 import util.GameSession;
 import util.ScoreManager;
-import util.LanguageManager;
+import util.SettingsManager;
 import util.SceneManager;
 import view.OutlineGameView;
 
@@ -55,7 +55,7 @@ public class OutlineGameController {
         for (int i = 0; i < buttons.length; i++) {
             Country country = answers.get(i);
 
-            String name = LanguageManager.getLanguage().equals("en")
+            String name = SettingsManager.getLanguage().equals("en")
                     ? country.getName_EN()
                     : country.getName_DE();
 

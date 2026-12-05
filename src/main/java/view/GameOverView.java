@@ -11,6 +11,7 @@ import javafx.stage.Stage;
 import javafx.scene.control.*;
 import model.GameMode;
 import util.ErrorDialog;
+import util.SettingsManager;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -60,7 +61,7 @@ public class GameOverView {
         avgScoreText.setId("gameOverInfo");
         avgScoreText.setFill(Color.WHITESMOKE);
 
-        if (util.LanguageManager.getLanguage().equals("en")) {
+        if (SettingsManager.getLanguage().equals("en")) {
             returnMenu = new Button("Back to Main Menu");
         } else {
             returnMenu = new Button("Zurück zum Hauptmenü");

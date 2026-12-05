@@ -7,7 +7,7 @@ import util.DatabaseManager;
 import view.MainMenuView;
 import model.GameMode;
 import util.SceneManager;
-import util.LanguageManager;
+import util.SettingsManager;
 
 
 
@@ -38,7 +38,7 @@ public class MainMenuController {
     }
 
     private void changeLanguage(String langCode) {
-        LanguageManager.setLanguage(langCode);
+        SettingsManager.setLanguage(langCode);
         mainMenuView.reload();
     }
 }
