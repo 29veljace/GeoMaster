@@ -50,6 +50,7 @@ public class ThemeSelectionView extends VBox {
         getChildren().addAll(titleLabel, themeComboBox, buttonBox, hintLabel);
 
         refreshThemes();
+        getStyleClass().add("theme-selection-view");
     }
 
     private void refreshThemes() {
