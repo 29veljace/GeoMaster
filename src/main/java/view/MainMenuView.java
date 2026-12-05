@@ -6,13 +6,21 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.scene.text.*;
+import util.IconTinter;
 import util.LanguageManager;
+import javafx.application.Platform;
+import javafx.collections.ListChangeListener;
+import javafx.scene.Scene;
 
+import java.util.List;
 import java.util.Objects;
 
 public class MainMenuView {
     private static final double ICON_SIZE = 60;
+    private static final double MAP_WIDTH_RATIO = 0.8;
+
 
     private final Button flagGuessing = new Button();
     private final Button outlineGuessing = new Button();
@@ -29,6 +37,12 @@ public class MainMenuView {
     private final RadioMenuItem englishItem;
     private final RadioMenuItem germanItem;
     private final BorderPane borderPane = new BorderPane();
+    // private final Region iconTintProbe = new Region();
+    private final List<ImageView> iconViews;
+    private Scene observedScene;
+    private final Region iconTintProbe = createProbe("icon-tint");
+    private final Region mapTintProbe = createProbe("map-tint");
+    private final ImageView mapView;
 
     public MainMenuView() {
         flagGuessing.setId("btnFlags");
@@ -53,7 +67,7 @@ public class MainMenuView {
 
         exit = createIcon("/img/exit.png", null);
         statsIcon = createIcon("/img/stats.png", null);
-        languageIcon = createIcon("/img/globe-grn.png", "languageIcon");
+        languageIcon = createIcon("/img/globe.png", "languageIcon");
         settingsIcon = createIcon("/img/cog.png", "settingsIcon");
 
         englishItem = new RadioMenuItem("English");
@@ -83,6 +97,23 @@ public class MainMenuView {
         borderPane.setTop(topBar);
         borderPane.setCenter(vBox);
         borderPane.setId("borderpane");
+        iconViews = List.of(settingsIcon, statsIcon, languageIcon, exit);
+        iconViews.forEach(view -> IconTinter.apply(view, IconTinter.DEFAULT_COLOR));
+
+        mapView = createMapView();
+        borderPane.getChildren().add(0, mapView);
+        borderPane.getChildren().addAll(iconTintProbe, mapTintProbe);
+        borderPane.sceneProperty().addListener((observable, oldScene, newScene) -> {
+            if (newScene == null) {
+                return;
+            }
+            if (newScene != observedScene) {
+                observedScene = newScene;
+                newScene.getStylesheets().addListener((ListChangeListener<String>) change ->
+                        refreshIconTint());
+            }
+            refreshIconTint();
+        });
     }
 
     public void reload() {
@@ -180,5 +211,53 @@ public class MainMenuView {
 
     private static boolean isEnglish() {
         return LanguageManager.getLanguage().equals("en");
+    }
+
+    public void refreshIconTint() {
+        iconTintProbe.applyCss();
+        mapTintProbe.applyCss();
+        Color iconColor = resolveColor(iconTintProbe, IconTinter.DEFAULT_COLOR);
+        Color mapColor = resolveColor(mapTintProbe, IconTinter.DEFAULT_MAP_COLOR);
+        iconViews.forEach(view -> IconTinter.apply(view, iconColor));
+        IconTinter.apply(mapView, mapColor);
+    }
+
+    private Color resolveColor(Region probe, Color fallback) {
+        Background background = probe.getBackground();
+        if (background == null || background.getFills().isEmpty()) {
+            return fallback;
+        }
+        if (background.getFills().get(0).getFill() instanceof Color themeColor) {
+            return themeColor;
+        }
+        return fallback;
+    }
+
+    private Region createProbe(String styleClass) {
+        Region probe = new Region();
+        probe.getStyleClass().add(styleClass);
+        probe.setManaged(false);
+        probe.setMouseTransparent(true);
+        probe.setOpacity(0);
+        probe.setPrefSize(0, 0);
+        return probe;
+    }
+
+    private ImageView createMapView() {
+        String url = Objects.requireNonNull(getClass().getResource("/img/map.png")).toExternalForm();
+        Image mapImage = new Image(url);
+        double aspectRatio = mapImage.getHeight() / mapImage.getWidth();
+
+        ImageView view = new ImageView(mapImage);
+        view.setPreserveRatio(true);
+        view.setSmooth(true);
+        view.setMouseTransparent(true);
+        view.setManaged(false);
+        view.fitWidthProperty().bind(borderPane.widthProperty().multiply(MAP_WIDTH_RATIO));
+        view.fitHeightProperty().bind(view.fitWidthProperty().multiply(aspectRatio));
+        view.layoutXProperty().bind(borderPane.widthProperty().subtract(view.fitWidthProperty()).divide(2));
+        view.layoutYProperty().bind(borderPane.heightProperty().subtract(view.fitHeightProperty()).divide(2));
+        IconTinter.apply(view, IconTinter.DEFAULT_MAP_COLOR);
+        return view;
     }
 }
