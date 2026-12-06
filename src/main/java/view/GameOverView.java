@@ -105,7 +105,7 @@ public class GameOverView {
             case HIGHER_LOWER -> applyTheme("game-over-higher-lower",
                     loadSingleImage("/img/stats.png"), 0.05, 0.15);
             default -> applyTheme("game-over-default",
-                    loadSingleImage("/img/globe-grn.png"), 0.05, 0.15);
+                    loadSingleImage("/img/globe.png"), 0.05, 0.15);
         }
     }
 
