@@ -6,6 +6,7 @@ output/
 .kotlin
 dependency-reduced-pom.xml
 src/main/resources/userdata.db
+assets_original/
 
 ### IntelliJ IDEA ###
 *.iws
