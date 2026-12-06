@@ -97,7 +97,7 @@ public class GameOverView {
     public void setMode(GameMode mode) {
         switch (mode) {
             case FLAG_GAME -> applyTheme("game-over-flag",
-                    loadRandomImages("/flags", 30), 0.10, 0.22);
+                    loadRandomImages("/flags_small", 30), 0.10, 0.22);
             case CAPITAL_GAME -> applyTheme("game-over-capital",
                     loadSingleImage("/img/city.png"), 0.05, 0.15);
             case OUTLINE_GAME -> applyTheme("game-over-outline",
