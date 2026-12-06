@@ -32,7 +32,6 @@ public final class DatabaseManager {
                 connection.close();
             } catch (SQLException e) {
                 ErrorDialog.show("Failed to close database connection", e);
-                e.printStackTrace();
             } finally {
                 connection = null;
             }

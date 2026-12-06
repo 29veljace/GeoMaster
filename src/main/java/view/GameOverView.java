@@ -13,6 +13,7 @@ import model.GameMode;
 import util.ErrorDialog;
 import util.SettingsManager;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -148,14 +149,19 @@ public class GameOverView {
     private static Image loadImage(String path) {
         try (InputStream in = GameOverView.class.getResourceAsStream(path)) {
             if (in == null) {
-                System.err.println("Image not found: " + path);
+                ErrorDialog.show("Failed to load image",
+                        new FileNotFoundException("Image resource not found: " + path));
                 return null;
             }
             Image img = new Image(in, 100, 100, true, true);
-            return img.isError() ? null : img;
+            if (img.isError()) {
+                ErrorDialog.show("Failed to load image",
+                        new IOException("Could not decode image resource: " + path, img.getException()));
+                return null;
+            }
+            return img;
         } catch (IOException e) {
             ErrorDialog.show("Failed to load image", e);
-            e.printStackTrace();
             return null;
         }
     }
@@ -180,7 +186,8 @@ public class GameOverView {
         try {
             URL url = GameOverView.class.getResource(folder);
             if (url == null) {
-                System.err.println("Resource folder not found: " + folder);
+                ErrorDialog.show("Failed to get resource files",
+                        new FileNotFoundException("Resource folder not found: " + folder));
                 return result;
             }
             URI uri = url.toURI();
@@ -198,7 +205,6 @@ public class GameOverView {
             }
         } catch (Exception e) {
             ErrorDialog.show("Failed to get resource files", e);
-            e.printStackTrace();
         }
         return result;
     }

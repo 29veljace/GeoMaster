@@ -231,8 +231,7 @@ public class ScoreManager {
         try (InputStream in = Files.newInputStream(OLD_FILE)) {
             props.load(in);
         } catch (IOException e) {
-            ErrorDialog.show("Error loading highscores.properties ", e);
-            e.printStackTrace();
+            ErrorDialog.show("Error loading highscores.properties", e);
             return;
         }
 
@@ -253,8 +252,7 @@ public class ScoreManager {
             }
             Files.move(OLD_FILE, MIGRATED_FILE, StandardCopyOption.REPLACE_EXISTING);
         } catch (SQLException | IOException e) {
-            ErrorDialog.show("Error migrating old propertise", e);
-            e.printStackTrace();
+            ErrorDialog.show("Error migrating old properties", e);
         }
     }
 
