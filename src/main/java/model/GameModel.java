@@ -14,21 +14,23 @@ import java.util.List;
 import java.util.Random;
 
 public class GameModel {
-    static final int COUNTRY_COUNT = 189;
-    Random random = new Random();
+    private final Random random = new Random();
+    private final List<Country> countries = new ArrayList<>();
     private final List<Integer> deck = new ArrayList<>();
 
+    public GameModel() {
+        loadAllCountries();
+    }
 
-    public Country getCountry(int countryId) {
-        String sql = "SELECT * FROM country WHERE id = ?";
-        try (PreparedStatement ps = DatabaseManager.getConnection().prepareStatement(sql)) {
-            ps.setInt(1, countryId);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()) {
-                    throw new IllegalStateException("Country not found: id=" + countryId);
-                }
+    private void loadAllCountries() {
+        String sql = "SELECT * FROM country ORDER BY id";
+        try (PreparedStatement ps = DatabaseManager.getConnection().prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
                 int id = rs.getInt("id");
-                return new Country(
+                String flagPath = requireResource(rs.getString("path1"), id);
+                String outlinePath = requireResource(rs.getString("path2"), id);
+                countries.add(new Country(
                         id,
                         rs.getString("name_EN"),
                         rs.getString("name_DE"),
@@ -42,25 +44,36 @@ public class GameModel {
                         rs.getInt("avgTemperature"),
                         rs.getInt("gdpc"),
                         rs.getInt("passportStrength"),
-                        loadImage((rs.getString("path1")), id),
-                        loadImage((rs.getString("path2")), id),
+                        flagPath,
+                        outlinePath,
                         rs.getInt("populationDensity"),
                         rs.getDouble("medianAge")
-                );
+                ));
             }
         } catch (SQLException e) {
-            ErrorDialog.show("Failed to get country data from database", e);
+            ErrorDialog.show("Failed to load country data from database", e);
             throw new RuntimeException(e);
         }
     }
 
-    public Country getCountry(){
-        return getCountry(random.nextInt(COUNTRY_COUNT));
+    private String requireResource(String path, int id) {
+        if (path == null || getClass().getResource("/" + path) == null) {
+            throw new IllegalStateException("Image missing: id=" + id + ", path=" + path);
+        }
+        return path;
     }
 
-    private int nextQuestionId(){
-        if (deck.isEmpty()){
-            for (int i = 0; i < COUNTRY_COUNT; i++){
+    public Country getCountry(int countryId) {
+        return countries.get(countryId);
+    }
+
+    public Country getCountry() {
+        return countries.get(random.nextInt(countries.size()));
+    }
+
+    private int nextQuestionId() {
+        if (deck.isEmpty()) {
+            for (int i = 0; i < countries.size(); i++) {
                 deck.add(i);
             }
             Collections.shuffle(deck, random);
@@ -68,16 +81,18 @@ public class GameModel {
         return deck.removeLast();
     }
 
-    public Country getNextQuestionCountry(){
+    public Country getNextQuestionCountry() {
         return getCountry(nextQuestionId());
     }
 
-    private Image loadImage(String path, int id) {
-        InputStream is = (path == null) ? null : getClass().getResourceAsStream("/" + path);
-        if (is == null) {
-            throw new IllegalStateException("Image missing: id=" + id + ", path=" + path);
-        }
-        return new Image(is);
+    public List<Country> getAnswerOptions(Country correctCountry, int optionCount) {
+        List<Country> pool = new ArrayList<>(countries);
+        pool.removeIf(country -> country.getId() == correctCountry.getId());
+        Collections.shuffle(pool, random);
+
+        List<Country> options = new ArrayList<>(pool.subList(0, optionCount - 1));
+        options.add(correctCountry);
+        Collections.shuffle(options, random);
+        return options;
     }
 }
-

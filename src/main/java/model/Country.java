@@ -1,6 +1,7 @@
 package model;
 
 import javafx.scene.image.Image;
+import util.ImageCache;
 
 public class Country {
     private final int id;
@@ -16,15 +17,15 @@ public class Country {
     private final double avgTemperature;
     private final int gdpc;
     private final int passportStrength;
-    private final Image flag;
-    private final Image outline;
+    private final String flagPath;
+    private final String outlinePath;
     private final int populationDensity;
     private final double medianAge;
 
     public Country(int id, String name_EN, String name_DE, String code, String capital_EN,
                    String capital_DE, long population, long area, double avgHeight, long gdp,
-                   double avgTemperature, int gdpc, int passportStrength, Image flag,
-                   Image outline, int populationDensity, double medianAge) {
+                   double avgTemperature, int gdpc, int passportStrength, String flagPath,
+                   String outlinePath, int populationDensity, double medianAge) {
         this.id = id;
         this.name_EN = name_EN;
         this.name_DE = name_DE;
@@ -38,8 +39,8 @@ public class Country {
         this.avgTemperature = avgTemperature;
         this.gdpc = gdpc;
         this.passportStrength = passportStrength;
-        this.flag = flag;
-        this.outline = outline;
+        this.flagPath = flagPath;
+        this.outlinePath = outlinePath;
         this.populationDensity = populationDensity;
         this.medianAge = medianAge;
     }
@@ -97,11 +98,11 @@ public class Country {
     }
 
     public Image getFlag() {
-        return flag;
+        return ImageCache.get(flagPath);
     }
 
     public Image getOutline() {
-        return outline;
+        return ImageCache.get(outlinePath);
     }
 
     public int getPopulationDensity() {
@@ -112,3 +113,4 @@ public class Country {
         return medianAge;
     }
 }
+

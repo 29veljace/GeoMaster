@@ -28,18 +28,7 @@ public class FlagGameController {
     public void buildQuestion() {
         Country correctCountry = gameModel.getNextQuestionCountry();
 
-        List<Country> answers = new ArrayList<>();
-        answers.add(correctCountry);
-
-        while (answers.size() < 4) {
-            Country country = gameModel.getCountry();
-
-            if (!answers.contains(country)) {
-                answers.add(country);
-            }
-        }
-
-        Collections.shuffle(answers);
+        List<Country> answers = gameModel.getAnswerOptions(correctCountry, 4);
 
         flagGameView.getImageView().setImage(correctCountry.getFlag());
 
