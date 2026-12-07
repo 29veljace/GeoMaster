@@ -17,12 +17,9 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystemAlreadyExistsException;
-import java.nio.file.FileSystems;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -184,27 +181,24 @@ public class GameOverView {
     private static List<String> listResourceFiles(String folder) {
         List<String> result = new ArrayList<>();
         try {
-            URL url = GameOverView.class.getResource(folder);
+            URL url = GameOverView.class.getResource("/" + folder);
             if (url == null) {
-                ErrorDialog.show("Failed to get resource files",
-                        new FileNotFoundException("Resource folder not found: " + folder));
                 return result;
             }
             URI uri = url.toURI();
             if ("jar".equals(uri.getScheme())) {
-                FileSystem fs;
                 try {
-                    fs = FileSystems.newFileSystem(uri, Map.of());
-                } catch (FileSystemAlreadyExistsException e) {
-                    ErrorDialog.show("File system already exists", e);
-                    fs = FileSystems.getFileSystem(uri);
+                    FileSystems.getFileSystem(uri);
+                } catch (FileSystemNotFoundException e) {
+                    FileSystems.newFileSystem(uri, Collections.emptyMap());
                 }
-                collectImages(fs.getPath(folder), folder, result);
-            } else {
-                collectImages(Path.of(uri), folder, result);
             }
-        } catch (Exception e) {
-            ErrorDialog.show("Failed to get resource files", e);
+            try (Stream<Path> paths = Files.list(Paths.get(uri))) {
+                paths.filter(Files::isRegularFile)
+                        .forEach(path -> result.add("/" + folder + "/" + path.getFileName().toString()));
+            }
+        } catch (IOException | URISyntaxException e) {
+            ErrorDialog.show("GameOverView.listResourceFiles", e);
         }
         return result;
     }
