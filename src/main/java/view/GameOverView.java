@@ -178,10 +178,10 @@ public class GameOverView {
                 .toList();
     }
 
-    private static List<String> listResourceFiles(String folder) {
+    private static synchronized List<String> listResourceFiles(String folder) {
         List<String> result = new ArrayList<>();
         try {
-            URL url = GameOverView.class.getResource("/" + folder);
+            URL url = GameOverView.class.getResource(folder);
             if (url == null) {
                 return result;
             }
@@ -194,8 +194,9 @@ public class GameOverView {
                 }
             }
             try (Stream<Path> paths = Files.list(Paths.get(uri))) {
-                paths.filter(Files::isRegularFile)
-                        .forEach(path -> result.add("/" + folder + "/" + path.getFileName().toString()));
+                paths.map(path -> path.getFileName().toString())
+                        .filter(name -> name.toLowerCase().matches(".*\\.(png|jpe?g|gif)"))
+                        .forEach(name -> result.add(folder + "/" + name));
             }
         } catch (IOException | URISyntaxException e) {
             ErrorDialog.show("GameOverView.listResourceFiles", e);
