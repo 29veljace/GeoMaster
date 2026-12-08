@@ -132,7 +132,7 @@ public class FactsGameModel {
             case 11 -> nf().format(Math.round(country.getGdpc())) + " $"
                     + (en ? " GDP/capita" : " BIP pro Kopf");
             case 12 -> nf().format(country.getPopulationDensity()) + (en ? " people/km²" : " Menschen/km²");
-            case 13 -> en ? " years median age" : " Jahre Medianalter";
+            case 13 -> country.getMedianAge() + (en ? " years median age" : " Jahre Medianalter");
             default -> throw new IllegalArgumentException("Unknown property: " + property);
         };
     }
