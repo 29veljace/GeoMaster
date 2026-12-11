@@ -37,7 +37,7 @@ A capital city is shown, and you pick the matching country from four options. On
 
 ## Installation
 
-1. Head over to [**the latest GeoMaster release**](https://github.com/29veljace/GeoMaster/releases/tag/v1.0.0).
+1. Head over to [**the latest GeoMaster release**](https://github.com/29veljace/GeoMaster/releases/tag/v1.1.1).
 2. Download the latest release.
 3. Run the installer and follow the on-screen steps.
 4. Launch GeoMaster from your Start Menu and start playing.
