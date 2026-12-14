@@ -32,6 +32,7 @@ A capital city is shown, and you pick the matching country from four options. On
 - **UI Framework:** JavaFX
 - **Database:** Embedded SQLite (zero external dependencies — no separate database server required)
 - **Packaging:** `jpackage` / `jlink` — bundled as a native Windows installer
+- **Languages:** English and German
 
 ---
 
@@ -93,7 +94,7 @@ Always start the game through `Launcher`, not `GeoTriviaApp`, otherwise JavaFX m
 
 ### Where GeoMaster stores its data
 
-On first launch the bundled `countrydata.db` is copied to a `.geomaster` folder in your user directory (for example `C:\Users\<name>\.geomaster` on Windows). Settings, progress and high scores are stored there as well. Delete the folder to reset the game to its initial state.
+The bundled `countrydata.db` is loaded directly from the application resources. Settings, custom themes, progress and high scores are stored in a `.geomaster` folder in your user directory (for example `C:\Users\<name>\.geomaster` on Windows). Delete the folder to reset your preferences and game statistics to their initial state.
 
 ### Troubleshooting
 
@@ -103,3 +104,9 @@ On first launch the bundled `countrydata.db` is copied to a `.geomaster` folder 
 | `JAVA_HOME is not defined correctly` | Point `JAVA_HOME` at the JDK folder, not at its `bin` subfolder. |
 | `Permission denied: ./mvnw` (Linux) | Run `chmod +x mvnw`. |
 | Outdated game data after an update | Delete the `.geomaster` folder and start the game again. |
+
+---
+
+## License
+
+GeoMaster is licensed under the [GNU General Public License v3.0](LICENSE).
